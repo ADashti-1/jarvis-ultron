@@ -73,7 +73,7 @@ async def test_confirmation_approval_and_rejection() -> None:
 
 def test_memory_store_semantic_search_and_secret_rejection(tmp_path: Path) -> None:
     ms = MemoryStore(db_path=tmp_path / "jarvis_test.db")
-    m1 = ms.add_memory("project", "Manta Vision Underwater Optical", "Located in C:/Users/aryan/MantaVision", ["ucl", "robotics"])
+    m1 = ms.add_memory("project", "Manta Vision Underwater Optical", "Located in /workspace/project", ["ucl", "robotics"])
     ms.add_memory("preference", "Preferred Editor", "Always open code projects in VS Code")
 
     results = ms.search_memories("Manta Vision robotics")
@@ -127,7 +127,7 @@ def test_model_router_local_first_classification() -> None:
 def test_email_service_draft_safety() -> None:
     svc = EmailService()
     res = svc.create_draft(
-        to=["prof@ucl.ac.uk"],
+        to=["prof@example.com"],
         subject="Meeting Friday",
         body="Friday works for me.",
         provider="gmail",
@@ -375,10 +375,10 @@ async def test_email_monitor_importance_quiet_hours_and_briefing(tmp_path: Path)
     ucl_msg = EmailMessage(
         id="m-ucl-1",
         provider="outlook",
-        account="aryan@ucl.ac.uk",
+        account="student@example.com",
         subject="Coursework submission deadline changed — Action Required",
-        sender="Professor Smith <p.smith@ucl.ac.uk>",
-        recipients=["aryan@ucl.ac.uk"],
+        sender="Professor Smith <p.smith@example.com>",
+        recipients=["student@example.com"],
         date="2026-12-13T09:00:00Z",
         snippet="The new deadline for Robotics coursework is Friday. Please confirm receipt.",
         body="The new deadline for Robotics coursework is Friday. Please confirm receipt.",
@@ -405,10 +405,10 @@ async def test_email_monitor_importance_quiet_hours_and_briefing(tmp_path: Path)
     promo_msg = EmailMessage(
         id="m-promo-1",
         provider="gmail",
-        account="aryan@gmail.com",
+        account="user@example.com",
         subject="50% OFF Black Friday Special Offer Newsletter!",
         sender="deals@marketing.shop.com",
-        recipients=["aryan@gmail.com"],
+        recipients=["user@example.com"],
         date="2026-12-13T09:05:00Z",
         snippet="Sale ends tonight! Click here to unsubscribe from our weekly digest.",
         body="Special offer 50% off. Unsubscribe anytime.",
