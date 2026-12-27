@@ -1,0 +1,179 @@
+:root {
+  --bg-deep: #030712;
+  --bg-panel: rgba(7, 16, 32, 0.78);
+  --bg-panel-solid: #081224;
+  --border-cyan: rgba(34, 211, 238, 0.24);
+  --border-glow: rgba(34, 211, 238, 0.55);
+  --text-primary: #e0f7ff;
+  --text-muted: #7aa2bd;
+  --accent-cyan: #00e5ff;
+  --accent-amber: #ffb703;
+  --accent-crimson: #ff4d4f;
+  --accent-emerald: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, #071a30 0%, #030712 72%);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* Transparent background for Dynamic Island floating overlay window */
+body.island-mode,
+body.island-mode #root {
+  background: transparent !important;
+}
+
+html:has(body.island-mode) {
+  background: transparent !important;
+}
+
+/* Frameless Electron titlebar drag region */
+.electron-drag {
+  -webkit-app-region: drag;
+}
+
+.electron-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes islandFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ultronLineBreath {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.86);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleX(1.12);
+  }
+}
+
+@keyframes ultronSweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+/* Subtle sci-fi HUD grid background */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hud-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-cyan);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hud-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.hud-btn {
+  background: rgba(0, 229, 255, 0.09);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-btn:hover {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+.hud-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hud-btn-danger {
+  background: rgba(255, 77, 79, 0.12);
+  border-color: rgba(255, 77, 79, 0.45);
+  color: #fecaca;
+}
+
+.hud-btn-danger:hover {
+  background: rgba(255, 77, 79, 0.28);
+  border-color: #ff4d4f;
+}
+
+.hud-input {
+  background: rgba(3, 10, 22, 0.85);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+}
+
+.hud-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.18);
+}
+
+.mono {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* Custom thin HUD scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.55);
+}

@@ -1,0 +1,9 @@
+{
+  "name": "ULTRON // JARVIS Assistant",
+  "short_name": "JARVIS",
+  "description": "Local-first AI assistant with 3D holographic UI and Dynamic Island — accessible on desktop, tablet, and phone browsers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#06b6d4"
+}

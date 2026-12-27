@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Electron
+node_modules/
+frontend/dist/
+desktop/release/
+*.tsbuildinfo
+
+# Secrets & local runtime data
+.env
+.env.local
+config/*.env
+!config/default.env
+data/
+logs/
+*.db
+*.enc
+*.log
+
+# Push manually with 'gh auth refresh -s workflow' if desired
+.github/workflows/
+
